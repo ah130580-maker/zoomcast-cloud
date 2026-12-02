@@ -127,9 +127,9 @@ let appState = {
       },
       features: [
         "Up to 2 Automated Zoom Meeting Workflows",
-        "Permanent Copyable Zoom Meeting Link",
+        "2 GB Dedicated Cloud Media Storage",
         "1 or 2 Daily Broadcast Times (12h AM/PM)",
-        "Single Recorded Video Upload (Unlimited Size)",
+        "Single Recorded HD Video per Workflow",
         "7-Day Weekly Schedule Checkboxes",
         "Auto-Admit & Auto-End Meeting on Finish",
         "1 Team Auto Co-Host Email"
@@ -154,7 +154,7 @@ let appState = {
       },
       features: [
         "Up to 5 Automated Zoom Meeting Workflows",
-        "Permanent Copyable Zoom Meeting Link",
+        "5 GB Dedicated Cloud Media Storage",
         "Up to 4 Daily Times + Custom Hour/Minute Picker",
         "Save Workflows as Draft & Active Toggle",
         "2 Videos Back-to-Back Seamless Playlist",
@@ -180,7 +180,7 @@ let appState = {
       },
       features: [
         "Unlimited Automated Zoom Meeting Workflows",
-        "Permanent Copyable Zoom Meeting Link",
+        "7 GB Dedicated Cloud Media Storage",
         "Unlimited Daily AM/PM Times & Custom Picker",
         "Unlimited Multi-Video Seamless Playlists",
         "Unlimited Team Auto Co-Host Emails",
@@ -418,22 +418,20 @@ function switchView(viewName) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function scrollToPricingSection() {
+function scrollToLandingSection(sectionId) {
   switchView('landing');
   setTimeout(() => {
-    const sec = document.getElementById('pricing-section');
+    const sec = document.getElementById(sectionId);
     if (sec) sec.scrollIntoView({ behavior: 'smooth' });
-    cleanBrowserUrlHash();
   }, 100);
 }
 
+function scrollToPricingSection() {
+  scrollToLandingSection('pricing-section');
+}
+
 function scrollToFeaturesSection() {
-  switchView('landing');
-  setTimeout(() => {
-    const sec = document.getElementById('features-section');
-    if (sec) sec.scrollIntoView({ behavior: 'smooth' });
-    cleanBrowserUrlHash();
-  }, 100);
+  scrollToLandingSection('services-section');
 }
 
 // ============================================================================
