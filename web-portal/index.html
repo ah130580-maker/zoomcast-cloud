@@ -8,6 +8,23 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --color-bg: #07080c;
+      --color-surface: rgba(18, 20, 28, 0.78);
+      --color-surface-subtle: rgba(255, 255, 255, 0.03);
+      --color-primary: #facc15;
+      --color-primary-strong: #eab308;
+      --color-text: #f8fafc;
+      --color-text-muted: #94a3b8;
+      --color-border: rgba(255, 255, 255, 0.09);
+      --color-border-gold: rgba(234, 179, 8, 0.28);
+      --color-success: #34d399;
+      --color-warning: #fbbf24;
+      --color-danger: #fb7185;
+      --radius-md: 0.75rem;
+      --radius-lg: 1rem;
+      --radius-xl: 1.5rem;
+    }
     * {
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
@@ -16,8 +33,8 @@
     }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #07080c;
-      color: #f8fafc;
+      background-color: var(--color-bg);
+      color: var(--color-text);
       letter-spacing: -0.01em;
       overflow-x: hidden;
     }
@@ -334,12 +351,13 @@
         </div>
       </div>
 
-      <nav class="hidden md:flex items-center gap-7 text-xs sm:text-sm font-semibold text-slate-300">
-        <button type="button" onclick="scrollToFeaturesSection()" class="hover:text-yellow-400 whitespace-nowrap transition">Features</button>
-        <button type="button" onclick="scrollToPricingSection()" class="hover:text-yellow-400 whitespace-nowrap transition">Pricing Plans</button>
-        <button type="button" onclick="switchView('terms')" class="hover:text-yellow-400 whitespace-nowrap transition">Terms & 7-Day Refund</button>
-        <button type="button" onclick="switchView('privacy')" class="hover:text-yellow-400 whitespace-nowrap transition">Privacy Policy</button>
-        <button type="button" onclick="switchView('contact')" class="hover:text-yellow-400 whitespace-nowrap transition">Contact Support</button>
+      <nav class="hidden md:flex items-center gap-6 text-xs sm:text-sm font-semibold text-slate-300">
+        <button type="button" onclick="scrollToLandingSection('services-section')" class="hover:text-yellow-400 whitespace-nowrap transition">Services</button>
+        <button type="button" onclick="scrollToLandingSection('how-it-works-section')" class="hover:text-yellow-400 whitespace-nowrap transition">How It Works</button>
+        <button type="button" onclick="scrollToLandingSection('pricing-section')" class="hover:text-yellow-400 whitespace-nowrap transition">Pricing</button>
+        <button type="button" onclick="scrollToLandingSection('faq-section')" class="hover:text-yellow-400 whitespace-nowrap transition">FAQ</button>
+        <button type="button" onclick="switchView('terms')" class="hover:text-yellow-400 whitespace-nowrap transition">Policies</button>
+        <button type="button" onclick="switchView('contact')" class="hover:text-yellow-400 whitespace-nowrap transition">Contact</button>
       </nav>
 
       <div class="flex items-center gap-2.5 shrink-0">
@@ -399,9 +417,9 @@
             <p class="text-xs text-slate-400 mt-1">Add your team emails once; anyone joining is promoted to Co-Host within seconds.</p>
           </div>
           <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
-            <span class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold">Playlist Streaming</span>
-            <div class="text-2xl font-extrabold text-white mt-1">Zero Size Limit</div>
-            <p class="text-xs text-slate-400 mt-1">Stream single or back-to-back multi-video playlists in 1080p/4K with crystal audio.</p>
+            <span class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold">Cloud Media Library</span>
+            <div class="text-2xl font-extrabold text-white mt-1">2 GB – 7 GB</div>
+            <p class="text-xs text-slate-400 mt-1">Upload HD videos with built-in preview playback, workflow tracking, and seamless playlists.</p>
           </div>
           <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
             <span class="text-[11px] uppercase tracking-wider text-purple-400 font-bold">Live Chat & Analytics</span>
@@ -409,28 +427,109 @@
             <p class="text-xs text-slate-400 mt-1">Every attendee's join/leave time and exact in-meeting chat message is saved & exportable.</p>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Detailed Features Grid -->
-        <div id="features-section" class="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-left">
-          <div class="p-6 rounded-2xl glass-card hover:border-yellow-500/40 transition">
-            <div class="w-10 h-10 rounded-xl bg-yellow-500/15 border border-yellow-500/30 text-yellow-400 font-extrabold text-sm flex items-center justify-center mb-4">01</div>
-            <h3 class="font-bold text-white text-base">Workflows & Draft Mode</h3>
-            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Create meeting or webinar workflows, save them as drafts, or toggle them Active anytime.</p>
+    <!-- COMPLETE SERVICE CATALOG (CLEAR FOR FIRST-TIME VISITORS & PAYMENT COMPLIANCE) -->
+    <section id="services-section" class="py-20 border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="text-xs uppercase tracking-widest text-yellow-400 font-extrabold">What We Provide</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Complete Automated Zoom Broadcast Services</h2>
+          <p class="text-sm text-slate-400 mt-3 leading-relaxed">
+            <strong>ZoomCast by Aamiq</strong> is a cloud-hosted SaaS platform built for educators, agencies, coaches, and sales teams. Record your presentation once — our cloud servers automatically launch your Zoom meetings on schedule, stream HD video with crisp audio, promote your live moderators, and log every attendee &amp; chat message.
+          </p>
+        </div>
+
+        <div id="features-section" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
+          <div class="p-6 rounded-2xl glass-card hover:border-yellow-500/40 transition space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-yellow-500/15 border border-yellow-500/30 text-yellow-400 font-extrabold text-sm flex items-center justify-center">01</div>
+            <h3 class="font-bold text-white text-base">Automated Cloud Zoom Broadcasting</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Schedule recurring daily or weekly Zoom meetings across any 12-hour AM/PM slot. Our cloud infrastructure starts your meeting on time, broadcasts your pre-recorded HD video with original sound, and closes automatically — your personal PC does not need to stay on.</p>
           </div>
-          <div class="p-6 rounded-2xl glass-card hover:border-yellow-500/40 transition">
-            <div class="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 text-blue-400 font-extrabold text-sm flex items-center justify-center mb-4">02</div>
-            <h3 class="font-bold text-white text-base">12-Hour AM/PM Scheduler</h3>
-            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Select any days of the week and multiple AM/PM broadcast times with custom hour & minute controls.</p>
+          <div class="p-6 rounded-2xl glass-card hover:border-yellow-500/40 transition space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 text-blue-400 font-extrabold text-sm flex items-center justify-center">02</div>
+            <h3 class="font-bold text-white text-base">Cloud Media Library &amp; Multi-Video Playlists</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Manage all your recorded classes, webinars, or demos inside your private Storage &amp; Media Library (2 GB on Starter, 5 GB on Business Pro, 7 GB on Enterprise). Preview playback directly in your portal, track which active workflow uses each video, and queue back-to-back playlists.</p>
           </div>
-          <div class="p-6 rounded-2xl glass-card hover:border-yellow-500/40 transition">
-            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-extrabold text-sm flex items-center justify-center mb-4">03</div>
-            <h3 class="font-bold text-white text-base">Unlimited Team Co-Hosts</h3>
-            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Add all your team members' emails. Anyone from your list who joins is promoted to Co-Host.</p>
+          <div class="p-6 rounded-2xl glass-card hover:border-yellow-500/40 transition space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-extrabold text-sm flex items-center justify-center">03</div>
+            <h3 class="font-bold text-white text-base">Automatic Team Co-Host Promotion</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Add your sales reps, teachers, or moderators once in your workspace settings. Whenever a listed team member joins an automated session, ZoomCast promotes them to Co-Host automatically so they can interact live in chat and Q&amp;A while the video plays.</p>
           </div>
-          <div class="p-6 rounded-2xl glass-card hover:border-yellow-500/40 transition">
-            <div class="w-10 h-10 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-400 font-extrabold text-sm flex items-center justify-center mb-4">04</div>
-            <h3 class="font-bold text-white text-base">Attendance & Live Chat View</h3>
-            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Click any completed meeting to inspect every participant and open the real in-meeting chat conversation.</p>
+          <div class="p-6 rounded-2xl glass-card hover:border-yellow-500/40 transition space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-400 font-extrabold text-sm flex items-center justify-center">04</div>
+            <h3 class="font-bold text-white text-base">Attendance Reports &amp; In-Meeting Chat Logs</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Inspect every completed broadcast to see participant names, join/leave timestamps, watch duration, and full in-meeting Zoom chat conversations. Export clean CSV/Excel reports on Enterprise for follow-ups and CRM imports.</p>
+          </div>
+          <div class="p-6 rounded-2xl glass-card hover:border-yellow-500/40 transition space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 font-extrabold text-sm flex items-center justify-center">05</div>
+            <h3 class="font-bold text-white text-base">Workspace Security, OTP &amp; Session Alerts</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Every account is protected with 4-digit Email OTP verification, verified Zoom OAuth integration, real-time connection health alerts via email and portal popup, and transparent self-serve billing with primary &amp; backup payment methods.</p>
+          </div>
+          <div class="p-6 rounded-2xl glass-card hover:border-yellow-500/40 transition space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 font-extrabold text-sm flex items-center justify-center">06</div>
+            <h3 class="font-bold text-white text-base">Instant Digital Delivery &amp; 24/7 Support Desk</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">100% digital cloud service — your workspace, storage quota, and scheduler activate immediately upon subscription with zero physical shipping. Includes an integrated 24/7 priority ticket desk inside your portal plus direct support at support@aamiq.online.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS (4 CLEAR STEPS FOR ANY NEW VISITOR) -->
+    <section id="how-it-works-section" class="py-20 border-b border-white/10 bg-white/[0.015]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs uppercase tracking-widest text-yellow-400 font-extrabold">Step-by-Step Workflow</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">How ZoomCast Works</h2>
+          <p class="text-sm text-slate-400 mt-2">Go from sign-up to fully automated daily Zoom broadcasts in under 5 minutes.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-left">
+          <div class="p-6 rounded-2xl glass-card-subtle border border-white/10 space-y-2">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-yellow-500/15 text-yellow-400 text-xs font-extrabold">STEP 1</span>
+            <h3 class="text-base font-bold text-white">Create Account &amp; Choose Plan</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">Sign up with Email OTP verification and pick Starter ($19/mo), Business Pro ($35/mo), or Enterprise ($65/mo) in USD or PKR. Access activates instantly.</p>
+          </div>
+          <div class="p-6 rounded-2xl glass-card-subtle border border-white/10 space-y-2">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-blue-500/15 text-blue-400 text-xs font-extrabold">STEP 2</span>
+            <h3 class="text-base font-bold text-white">Connect Your Zoom Account</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">Open Security &amp; Integrations to link your Zoom account via official OAuth/Google sign-in and automatically sync your Zoom meeting link.</p>
+          </div>
+          <div class="p-6 rounded-2xl glass-card-subtle border border-white/10 space-y-2">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 text-xs font-extrabold">STEP 3</span>
+            <h3 class="text-base font-bold text-white">Upload Video &amp; Set Schedule</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">Create a Meeting Workflow, upload your recorded HD video(s), pick weekly days and exact 12-hour AM/PM slots, and add optional Team Co-Host emails.</p>
+          </div>
+          <div class="p-6 rounded-2xl glass-card-subtle border border-white/10 space-y-2">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-400 text-xs font-extrabold">STEP 4</span>
+            <h3 class="text-base font-bold text-white">Autopilot Broadcast &amp; Reports</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">Share your meeting link with attendees. ZoomCast runs every broadcast automatically on the cloud and saves full attendance &amp; chat logs in your dashboard.</p>
+          </div>
+        </div>
+
+        <!-- Who It Is Built For -->
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5 text-left">
+          <div class="p-5 rounded-2xl glass-card flex items-start gap-3.5">
+            <span class="text-2xl shrink-0">🎓</span>
+            <div>
+              <h4 class="text-sm font-extrabold text-white">Coaches, Academies &amp; Educators</h4>
+              <p class="text-xs text-slate-400 mt-1">Deliver recurring daily training classes and student onboarding sessions while your teaching assistants answer live chat questions as auto-promoted Co-Hosts.</p>
+            </div>
+          </div>
+          <div class="p-5 rounded-2xl glass-card flex items-start gap-3.5">
+            <span class="text-2xl shrink-0">📈</span>
+            <div>
+              <h4 class="text-sm font-extrabold text-white">Sales Teams &amp; Digital Agencies</h4>
+              <p class="text-xs text-slate-400 mt-1">Run scheduled daily product demos and evergreen lead-generation webinars across multiple time zones without repeating the same pitch manually.</p>
+            </div>
+          </div>
+          <div class="p-5 rounded-2xl glass-card flex items-start gap-3.5">
+            <span class="text-2xl shrink-0">🏢</span>
+            <div>
+              <h4 class="text-sm font-extrabold text-white">Businesses &amp; Community Leaders</h4>
+              <p class="text-xs text-slate-400 mt-1">Automate weekly briefings, orientation calls, and partner trainings with verified participant attendance tracking and downloadable chat records.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -461,6 +560,143 @@
         </div>
 
         <div id="pricing-cards-container" class="grid grid-cols-1 md:grid-cols-3 gap-7"></div>
+
+        <!-- Side-by-Side Plan Comparison Table -->
+        <div class="mt-14 glass-card rounded-2xl overflow-hidden">
+          <div class="p-5 border-b border-white/10">
+            <h3 class="text-base font-extrabold text-white">Plan Comparison Breakdown</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Clear feature and storage limits across all three monthly cloud subscription tiers.</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-white/5 text-slate-300 uppercase text-[11px]">
+                <tr>
+                  <th class="px-5 py-3.5 font-bold">Feature</th>
+                  <th class="px-5 py-3.5 font-bold">Starter ($19/mo)</th>
+                  <th class="px-5 py-3.5 font-bold text-yellow-400">Business Pro ($35/mo)</th>
+                  <th class="px-5 py-3.5 font-bold text-emerald-400">Enterprise ($65/mo)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/10 text-slate-300">
+                <tr>
+                  <td class="px-5 py-3 font-semibold text-white">Automated Meeting Workflows</td>
+                  <td class="px-5 py-3">Up to 2</td>
+                  <td class="px-5 py-3">Up to 5</td>
+                  <td class="px-5 py-3 font-bold text-emerald-400">Unlimited</td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-3 font-semibold text-white">Cloud Media Storage Quota</td>
+                  <td class="px-5 py-3">2 GB</td>
+                  <td class="px-5 py-3">5 GB</td>
+                  <td class="px-5 py-3 font-bold text-emerald-400">7 GB</td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-3 font-semibold text-white">Videos per Workflow Playlist</td>
+                  <td class="px-5 py-3">1 Video</td>
+                  <td class="px-5 py-3">Up to 2 Back-to-Back</td>
+                  <td class="px-5 py-3 font-bold text-emerald-400">Unlimited Playlist</td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-3 font-semibold text-white">Daily Broadcast Time Slots</td>
+                  <td class="px-5 py-3">Up to 2 / day</td>
+                  <td class="px-5 py-3">Up to 4 / day + Custom</td>
+                  <td class="px-5 py-3 font-bold text-emerald-400">Unlimited + Custom</td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-3 font-semibold text-white">Auto Co-Host Team Emails</td>
+                  <td class="px-5 py-3">1 Member</td>
+                  <td class="px-5 py-3">Up to 5 Members</td>
+                  <td class="px-5 py-3 font-bold text-emerald-400">Unlimited Members</td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-3 font-semibold text-white">Attendance, Live Chat &amp; CSV Export</td>
+                  <td class="px-5 py-3 text-slate-500">—</td>
+                  <td class="px-5 py-3">Attendance Logs</td>
+                  <td class="px-5 py-3 font-bold text-emerald-400">Attendance + Live Chat + CSV</td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-3 font-semibold text-white">Delivery &amp; Refund Guarantee</td>
+                  <td class="px-5 py-3">Instant Digital · 7-Day Refund</td>
+                  <td class="px-5 py-3">Instant Digital · 7-Day Refund</td>
+                  <td class="px-5 py-3">Instant Digital · 7-Day Refund</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FREQUENTLY ASKED QUESTIONS (FAQ) -->
+    <section id="faq-section" class="py-20 border-b border-white/10 bg-white/[0.015]">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="text-xs uppercase tracking-widest text-yellow-400 font-extrabold">Common Questions</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Frequently Asked Questions</h2>
+        </div>
+        <div class="space-y-3.5 text-left">
+          <details class="glass-card rounded-2xl p-5 group" open>
+            <summary class="font-bold text-sm text-white cursor-pointer flex items-center justify-between gap-3">
+              <span>Do I need to keep my laptop or computer turned on for scheduled Zoom meetings?</span>
+              <span class="text-yellow-400 text-xs font-mono">▼</span>
+            </summary>
+            <p class="text-xs text-slate-300 mt-3 leading-relaxed">No. ZoomCast by Aamiq runs 100% on managed cloud servers. Once you upload your video and set your schedule, our cloud engine starts and broadcasts your Zoom meeting automatically even while your computer is turned off.</p>
+          </details>
+          <details class="glass-card rounded-2xl p-5 group">
+            <summary class="font-bold text-sm text-white cursor-pointer flex items-center justify-between gap-3">
+              <span>How is the service delivered after I subscribe? Is anything shipped physically?</span>
+              <span class="text-yellow-400 text-xs font-mono">▼</span>
+            </summary>
+            <p class="text-xs text-slate-300 mt-3 leading-relaxed">ZoomCast is a 100% digital SaaS (Software-as-a-Service) platform — nothing is shipped physically. Immediately after completing checkout, your cloud workspace, plan limits, and storage quota activate automatically and a confirmation email is sent from noreply@aamiq.online.</p>
+          </details>
+          <details class="glass-card rounded-2xl p-5 group">
+            <summary class="font-bold text-sm text-white cursor-pointer flex items-center justify-between gap-3">
+              <span>What is your Refund, Return, and Cancellation Policy?</span>
+              <span class="text-yellow-400 text-xs font-mono">▼</span>
+            </summary>
+            <p class="text-xs text-slate-300 mt-3 leading-relaxed">You can cancel your monthly subscription anytime from Profile → Billing &amp; Subscription with no hidden penalties. Every new subscription includes a 7-Day 100% Money-Back Refund Guarantee; simply open a support ticket inside the portal or email support@aamiq.online within 7 days of purchase for a full refund.</p>
+          </details>
+          <details class="glass-card rounded-2xl p-5 group">
+            <summary class="font-bold text-sm text-white cursor-pointer flex items-center justify-between gap-3">
+              <span>Can Pakistani and International customers both pay easily?</span>
+              <span class="text-yellow-400 text-xs font-mono">▼</span>
+            </summary>
+            <p class="text-xs text-slate-300 mt-3 leading-relaxed">Yes! You can switch between USD ($) and Pakistani Rupees (PKR) at the live exchange rate right on the pricing and checkout pages.</p>
+          </details>
+          <details class="glass-card rounded-2xl p-5 group">
+            <summary class="font-bold text-sm text-white cursor-pointer flex items-center justify-between gap-3">
+              <span>How do I get technical help or support?</span>
+              <span class="text-yellow-400 text-xs font-mono">▼</span>
+            </summary>
+            <p class="text-xs text-slate-300 mt-3 leading-relaxed">Logged-in subscribers can open Low, Normal, or High priority tickets anytime inside the portal's Support &amp; Tickets tab, or reach our team via our Contact Us page at support@aamiq.online.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- VERIFIED BUSINESS INFORMATION & MANDATORY POLICIES BAR -->
+    <section class="py-10 border-b border-white/10 bg-[#06070b]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-xs">
+        <div class="p-4 rounded-xl glass-card-subtle">
+          <span class="text-[10px] uppercase tracking-widest text-yellow-400 font-bold block">Operating Brand</span>
+          <div class="font-extrabold text-white mt-1">ZoomCast by Aamiq</div>
+          <p class="text-slate-400 mt-0.5">Cloud SaaS Broadcast &amp; Webinar Automation Platform (aamiq.online)</p>
+        </div>
+        <div class="p-4 rounded-xl glass-card-subtle">
+          <span class="text-[10px] uppercase tracking-widest text-emerald-400 font-bold block">Service Delivery</span>
+          <div class="font-extrabold text-white mt-1">Instant Digital Provisioning</div>
+          <p class="text-slate-400 mt-0.5">100% online cloud software — immediate account activation after checkout.</p>
+        </div>
+        <div class="p-4 rounded-xl glass-card-subtle">
+          <span class="text-[10px] uppercase tracking-widest text-blue-400 font-bold block">Official Support &amp; Contact</span>
+          <a href="mailto:support@aamiq.online" class="font-extrabold text-white hover:text-yellow-400 mt-1 block">support@aamiq.online</a>
+          <p class="text-slate-400 mt-0.5">24/7 Portal Ticket Desk · Operating from Pakistan (Serving Worldwide)</p>
+        </div>
+        <div class="p-4 rounded-xl glass-card-subtle">
+          <span class="text-[10px] uppercase tracking-widest text-purple-400 font-bold block">Buyer Protection</span>
+          <div class="font-extrabold text-white mt-1">7-Day 100% Refund Guarantee</div>
+          <p class="text-slate-400 mt-0.5">Cancel anytime from Profile → Billing with transparent policies.</p>
+        </div>
       </div>
     </section>
 
