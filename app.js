@@ -24,9 +24,9 @@ const HOSTINGER_PRODUCTION_CONFIG = {
     enterprise: ''
   },
   polarCheckoutUrls: {
-    starter: '',    // Paste Polar.sh Checkout Link for Starter ($19/mo)
-    pro: '',        // Paste Polar.sh Checkout Link for Business Pro ($35/mo)
-    enterprise: ''  // Paste Polar.sh Checkout Link for Enterprise ($65/mo)
+    starter: 'https://buy.polar.sh/polar_cl_xwUb9CvNVc6G09sw6PCEPMbY9sXFHzawMjkri1gAOGO',
+    pro: 'https://buy.polar.sh/polar_cl_qxDg1bs2UZCVDw65cAJSLbu4oNzMTbm2WIj7D1BB0Nn',
+    enterprise: 'https://buy.polar.sh/polar_cl_SG1xytnUkkDCSnazPSd2yCWgiF0AFAvL9Pfma4D8Kc1'
   }
 };
 
