@@ -151,7 +151,7 @@ try {
             $SuccessUrl = "https://zoomcast.aamiq.online/?payment_status=success&plan=$PlanId&currency=$Currency"
             $CancelUrl = "https://zoomcast.aamiq.online/?payment_status=cancelled&plan=$PlanId"
 
-            $CheckoutResp = @{ ok = $false; pendingApproval = $true; message = "Payment gateway activation is pending Safepay/LemonSqueezy approval." }
+            $CheckoutResp = @{ ok = $false; pendingApproval = $true; message = "Payment gateway configuration is pending activation." }
             if ($Currency -eq "PKR") {
                 $SpKey = [Environment]::GetEnvironmentVariable("SAFEPAY_API_KEY", "Machine")
                 $SpEnv = [Environment]::GetEnvironmentVariable("SAFEPAY_ENV", "Machine")
@@ -171,16 +171,56 @@ try {
                         $CheckoutResp = @{ ok = $false; error = $_.Exception.Message }
                     }
                 }
-            } else {
-                $LsEnvName = "LEMONSQUEEZY_" + $PlanId.ToUpper() + "_URL"
-                $LsUrl = [Environment]::GetEnvironmentVariable($LsEnvName, "Machine")
-                if (-not [string]::IsNullOrWhiteSpace($LsUrl)) {
-                    $CheckoutResp = @{ ok = $true; checkoutUrl = $LsUrl; gateway = "lemonsqueezy" }
+            }
+            if (-not $CheckoutResp.ok) {
+                # Check Polar.sh Checkout Links or Dynamic Polar.sh API (polar-config.json)
+                $PolarCfgPath = Join-Path $PSScriptRoot "polar-config.json"
+                if (Test-Path $PolarCfgPath) {
+                    try {
+                        $PolarCfg = Get-Content $PolarCfgPath -Raw | ConvertFrom-Json
+                        $DirectLink = ""
+                        if ($PolarCfg.checkoutLinks -and $PolarCfg.checkoutLinks.PSObject.Properties[$PlanId]) {
+                            $DirectLink = "$($PolarCfg.checkoutLinks.$PlanId)"
+                        }
+                        if (-not [string]::IsNullOrWhiteSpace($DirectLink)) {
+                            $CheckoutResp = @{ ok = $true; checkoutUrl = $DirectLink; gateway = "polar" }
+                        } elseif (-not [string]::IsNullOrWhiteSpace("$($PolarCfg.accessToken)") -and $PolarCfg.productIds -and $PolarCfg.productIds.PSObject.Properties[$PlanId]) {
+                            $ProdId = "$($PolarCfg.productIds.$PlanId)"
+                            if (-not [string]::IsNullOrWhiteSpace($ProdId)) {
+                                $PolarBase = if ($PolarCfg.environment -eq "sandbox") { "https://sandbox-api.polar.sh" } else { "https://api.polar.sh" }
+                                $PHeaders = @{ "Authorization" = "Bearer $($PolarCfg.accessToken)"; "Content-Type" = "application/json" }
+                                $PBodyObj = @{ products = @($ProdId); success_url = $SuccessUrl }
+                                if (-not [string]::IsNullOrWhiteSpace("$($ReqData.email)")) { $PBodyObj.customer_email = "$($ReqData.email)" }
+                                $PResp = Invoke-RestMethod -Uri "$PolarBase/v1/checkouts/" -Method Post -Headers $PHeaders -Body ($PBodyObj | ConvertTo-Json -Depth 4) -TimeoutSec 12
+                                if ($PResp.url) {
+                                    $CheckoutResp = @{ ok = $true; checkoutUrl = "$($PResp.url)"; gateway = "polar" }
+                                }
+                            }
+                        }
+                    } catch {
+                        $CheckoutResp = @{ ok = $false; error = $_.Exception.Message }
+                    }
                 }
             }
 
             $JsonOut = $CheckoutResp | ConvertTo-Json -Depth 4
             $RespBytes = [System.Text.Encoding]::UTF8.GetBytes($JsonOut)
+            $Res.ContentType = "application/json; charset=utf-8"
+            $Res.OutputStream.Write($RespBytes, 0, $RespBytes.Length)
+            $Res.Close()
+            continue
+        }
+
+        if ($Path -eq "/api/polar-webhook" -and $Req.HttpMethod -eq "POST") {
+            $Reader = New-Object System.IO.StreamReader($Req.InputStream, $Req.ContentEncoding)
+            $Body = $Reader.ReadToEnd()
+            $Reader.Close()
+            $LogsDir = Join-Path $PSScriptRoot "logs"
+            if (-not (Test-Path $LogsDir)) { New-Item -ItemType Directory -Path $LogsDir -Force | Out-Null }
+            $OrdersLog = Join-Path $LogsDir "polar-orders.jsonl"
+            $Stamp = (Get-Date).ToUniversalTime().ToString("o")
+            Add-Content -Path $OrdersLog -Value ("$Stamp $Body") -Encoding UTF8
+            $RespBytes = [System.Text.Encoding]::UTF8.GetBytes('{"received":true}')
             $Res.ContentType = "application/json; charset=utf-8"
             $Res.OutputStream.Write($RespBytes, 0, $RespBytes.Length)
             $Res.Close()
