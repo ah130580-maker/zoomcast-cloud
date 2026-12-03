@@ -17,16 +17,16 @@ const HOSTINGER_PRODUCTION_CONFIG = {
   otpEndpoint: '/.netlify/functions/send-otp',
   otpRemoteEndpoint: 'https://zoomcast-aamiq.netlify.app/.netlify/functions/send-otp',
   senderEmail: 'noreply@aamiq.online',
-  // Phase 3: Dual Payment Gateways (Safepay for PKR + Lemon Squeezy for USD)
+  // Phase 3: Payment Gateways (Polar.sh for Global/USD Cards + Safepay for PKR)
   safepayPkrCheckoutUrls: {
-    starter: '',    // Paste Safepay PKR Payment Link or Checkout URL when live
+    starter: '',
     pro: '',
     enterprise: ''
   },
-  lemonSqueezyUsdCheckoutUrls: {
-    starter: '',    // Paste Lemon Squeezy USD Checkout URL when live
-    pro: '',
-    enterprise: ''
+  polarCheckoutUrls: {
+    starter: '',    // Paste Polar.sh Checkout Link for Starter ($19/mo)
+    pro: '',        // Paste Polar.sh Checkout Link for Business Pro ($35/mo)
+    enterprise: ''  // Paste Polar.sh Checkout Link for Enterprise ($65/mo)
   }
 };
 
@@ -1659,13 +1659,13 @@ async function completeSubscriptionAndLogin() {
   const plan = appState.selectedPlan || appState.plans[1];
   const pInfo = getPlanPriceInActiveCurrency(plan);
 
-  // 1. If production external checkout URL is configured in HOSTINGER_PRODUCTION_CONFIG, redirect to Safepay (PKR) or LemonSqueezy (USD)
+  // 1. If production external checkout URL is configured, redirect to Safepay (PKR) or Polar.sh (USD/Global)
   if (appState.currency === 'PKR' && HOSTINGER_PRODUCTION_CONFIG.safepayPkrCheckoutUrls[plan.id]) {
     window.location.href = HOSTINGER_PRODUCTION_CONFIG.safepayPkrCheckoutUrls[plan.id];
     return;
   }
-  if (appState.currency === 'USD' && HOSTINGER_PRODUCTION_CONFIG.lemonSqueezyUsdCheckoutUrls[plan.id]) {
-    window.location.href = HOSTINGER_PRODUCTION_CONFIG.lemonSqueezyUsdCheckoutUrls[plan.id];
+  if (HOSTINGER_PRODUCTION_CONFIG.polarCheckoutUrls && HOSTINGER_PRODUCTION_CONFIG.polarCheckoutUrls[plan.id]) {
+    window.location.href = HOSTINGER_PRODUCTION_CONFIG.polarCheckoutUrls[plan.id];
     return;
   }
 
